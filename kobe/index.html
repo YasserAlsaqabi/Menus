@@ -436,15 +436,15 @@ function draw(){const it=I[cur],v=+rg.value,dv=$('dv');
  if(!it.b){dv.innerHTML=`<div class="dz" style="transform:scale(${1+v/250})">${art(it)}</div>`;built=null;return}
  const st=plan(it,np),key=cur+'-'+np;
  if(built!==key){built=key;const seen={};
-  dv.innerHTML=`<div class="dwrap"><div class="stk" id="ds">${st.map((n,i)=>`<img src="img/${n}.webp" alt="">`).join('')}${st.map((n,i)=>{if(seen[n])return '';seen[n]=1;return `<span class="lb" data-i="${i}">${NM[n]}</span>`}).join('')}</div></div>`}
- const L=lay(st,v*1.15),el=$('ds');
+  dv.innerHTML=`<div class="dwrap"><div class="stk" id="dstk">${st.map((n,i)=>`<img src="img/${n}.webp" alt="">`).join('')}${st.map((n,i)=>{if(seen[n])return '';seen[n]=1;return `<span class="lb" data-i="${i}">${NM[n]}</span>`}).join('')}</div></div>`}
+ const L=lay(st,v*1.15),el=$('dstk');
  el.style.aspectRatio=`${L.W}/${L.H.toFixed(0)}`;
  el.querySelectorAll('img').forEach((im,i)=>{const o=L.p[i];im.style.left=(o.x/L.W*100)+'%';im.style.top=(o.y/L.H*100)+'%';im.style.width=(o.w/L.W*100)+'%'});
  fit();
  const Hpx=el.clientHeight,lbs=[...el.querySelectorAll('.lb')].map(lb=>{const o=L.p[+lb.dataset.i];return [lb,(o.y+o.h*.5)/L.H*Hpx]}).sort((a,b)=>a[1]-b[1]);
  let last=-1e9;const gapPx=innerWidth<760?22:30;lbs.forEach(a=>{if(a[1]<last+gapPx)a[1]=last+gapPx;last=a[1]});
  lbs.forEach(([lb,y])=>{lb.style.top=y+'px';lb.style.opacity=Math.max(0,Math.min(1,(v-10)/25))});}
-function fit(){const dv=$('dv'),el=$('ds');if(!el)return;const r=el.style.aspectRatio.split('/');const ar=r[0]/r[1];
+function fit(){const dv=$('dv'),el=$('dstk');if(!el)return;const r=el.style.aspectRatio.split('/');const ar=r[0]/r[1];
  const W=dv.clientWidth*(innerWidth<760?.6:.66),H=dv.clientHeight*.92;el.style.width=Math.min(W,H*ar)+'px';}
 addEventListener('resize',fit);
 function fill(){
